@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monopoly — Bankroll Style</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <div id="game-container">
+    <div id="board">
+      <!-- Corner and edge tiles -->
+      <div class="tile go">GO</div>
+      <div class="tile property">Mediterranean Ave</div>
+      <div class="tile chest">Community Chest</div>
+      <div class="tile property">Baltic Ave</div>
+      <div class="tile tax">Income Tax</div>
+      <div class="tile railroad">Reading Railroad</div>
+      <div class="tile property">Oriental Ave</div>
+      <div class="tile chance">Chance</div>
+      <div class="tile property">Vermont Ave</div>
+      <div class="tile property">Connecticut Ave</div>
+      <div class="tile jail">Jail / Just Visiting</div>
+
+      <!-- Left side (vertical) -->
+      <div class="tile property">St. Charles Place</div>
+      <div class="tile utility">Electric Company</div>
+      <div class="tile property">States Ave</div>
+      <div class="tile property">Virginia Ave</div>
+      <div class="tile railroad">Pennsylvania Railroad</div>
+      <div class="tile property">St. James Place</div>
+      <div class="tile chest">Community Chest</div>
+      <div class="tile property">Tennessee Ave</div>
+      <div class="tile property">New York Ave</div>
+
+      <!-- Bottom row -->
+      <div class="tile free-parking">Free Parking</div>
+      <div class="tile property">Kentucky Ave</div>
+      <div class="tile chance">Chance</div>
+      <div class="tile property">Indiana Ave</div>
+      <div class="tile property">Illinois Ave</div>
+      <div class="tile railroad">B&O Railroad</div>
+      <div class="tile property">Atlantic Ave</div>
+      <div class="tile property">Ventnor Ave</div>
+      <div class="tile utility">Water Works</div>
+      <div class="tile property">Marvin Gardens</div>
+      <div class="tile gotojail">Go To Jail</div>
+
+      <!-- Right side -->
+      <div class="tile property">Pacific Ave</div>
+      <div class="tile property">North Carolina Ave</div>
+      <div class="tile chest">Community Chest</div>
+      <div class="tile property">Pennsylvania Ave</div>
+      <div class="tile railroad">Short Line</div>
+      <div class="tile chance">Chance</div>
+      <div class="tile property">Park Place</div>
+      <div class="tile tax">Luxury Tax</div>
+      <div class="tile property">Boardwalk</div>
+
+      <!-- Center area -->
+      <div id="center-display">
+        <img src="https://i.ibb.co/p3qZyPZ/bank.png" alt="Bank" />
+        <div id="city-name">Join a room to start</div>
+      </div>
+    </div>
+
+    <div id="hud">
+      <div id="players"></div>
+      <div id="controls">
+        <input id="username" placeholder="Username" />
+        <input id="room" placeholder="Room ID" />
+        <button id="join">Join</button>
+        <button id="roll" disabled>🎲 Roll</button>
+      </div>
+      <div id="activity"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
